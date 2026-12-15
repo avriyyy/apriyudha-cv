@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apriyudha - CV</title>
+<meta name="description" content="CV Apriyudha, mahasiswa Teknik Komputer Universitas Jenderal Soedirman, tinggal di Cirebon, Jawa Barat.">
+<link rel="icon" href="foto.jpg">
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --text:#1a1d21; --muted:#5b6470;
+    --border:#e4e7ec; --accent:#0f766e; --accent-soft:#e6f4f1;
+    --chip:#eef1f4; --shadow:0 1px 3px rgba(16,24,40,.06);
+  }
+  html[data-theme="dark"]{
+    --bg:#101418; --card:#171c22; --text:#e8ebee; --muted:#9aa4ae;
+    --border:#262d35; --accent:#2dd4bf; --accent-soft:#12312d;
+    --chip:#1f262e; --shadow:0 1px 3px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:24px 20px 48px}
+  .topbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+  .theme-btn{
+    background:var(--card);color:var(--text);border:1px solid var(--border);
+    border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;
+  }
+  .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    box-shadow:var(--shadow);padding:28px;margin-bottom:16px;
+  }
+  .hero{display:flex;gap:24px;align-items:center}
+  .hero img{
+    width:128px;height:128px;border-radius:50%;object-fit:cover;flex-shrink:0;
+    border:3px solid var(--accent-soft);
+  }
+  h1{font-size:32px;line-height:1.2;letter-spacing:-.5px}
+  .role{color:var(--accent);font-weight:600;font-size:17px;margin-top:4px}
+  .meta{color:var(--muted);font-size:15px;margin-top:6px}
+  .meta a{color:var(--muted);text-decoration:none}
+  .meta a:hover{color:var(--accent)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{
+    display:inline-block;padding:10px 20px;border-radius:10px;font-size:15px;
+    font-weight:600;text-decoration:none;border:1px solid var(--border);
+    color:var(--text);background:var(--card);
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  html[data-theme="dark"] .btn.primary{color:#06231f}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary:hover{color:#fff;opacity:.92}
+  html[data-theme="dark"] .btn.primary:hover{color:#06231f}
+  h2{
+    font-size:19px;margin-bottom:14px;padding-bottom:8px;
+    border-bottom:2px solid var(--accent-soft);
+  }
+  p{font-size:15.5px}
+  .item{margin-bottom:18px}
+  .item:last-child{margin-bottom:0}
+  .item-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .item-title{font-weight:700;font-size:16px}
+  .item-period{color:var(--muted);font-size:14px;white-space:nowrap}
+  .item-sub{color:var(--accent);font-size:14.5px;font-weight:600}
+  ul{margin:8px 0 0 20px;font-size:15px}
+  li{margin-bottom:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:var(--chip);border-radius:999px;padding:5px 14px;
+    font-size:14px;font-weight:500;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid2 .card{margin-bottom:0}
+  .socials{display:flex;flex-wrap:wrap;gap:10px}
+  footer{
+    text-align:center;color:var(--muted);font-size:14px;margin-top:24px;
+  }
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 36px}
+    .card{padding:20px}
+    .hero{flex-direction:column;text-align:center;gap:16px}
+    .hero img{width:112px;height:112px}
+    h1{font-size:27px}
+    .actions{justify-content:center}
+    .grid2{grid-template-columns:1fr}
+    .item-head{flex-direction:column;gap:0}
+  }
+</style>
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch(e){}
+    var dark = saved ? saved === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <button class="theme-btn" id="themeToggle" type="button">Mode gelap</button>
+  </div>
+
+  <section class="card hero">
+    <img src="foto.jpg" alt="Foto Apriyudha">
+    <div>
+      <h1>Apriyudha</h1>
+      <div class="role">Mahasiswa Teknik Komputer</div>
+      <div class="meta">
+        Tinggal di Cirebon, Jawa Barat<br>
+        <a href="mailto:apriyudha307@gmail.com">apriyudha307@gmail.com</a> &middot;
+        <a href="tel:+6285175323045">085175323045</a>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="CV-Apriyudha.docx" download>Unduh CV</a>
+        <a class="btn" href="https://github.com/avriyyy" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/apriyudha" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Profil</h2>
+    <p>Mahasiswa Teknik Komputer Universitas Jenderal Soedirman yang tertarik pada teknologi, pengembangan AI, dan robotika. Memahami pemrograman web dan pengembangan aplikasi dengan Go, Fiber, MySQL, Next.js, TypeScript, PHP, dan Laravel, serta dasar Internet of Things (IoT) dengan Arduino/ESP32, keamanan jaringan, dan pengelolaan DNS melalui Cloudflare. Terbiasa bekerja secara terstruktur, kolaboratif, bertanggung jawab, dan mampu beradaptasi dengan lingkungan serta tugas baru.</p>
+  </section>
+
+  <section class="card">
+    <h2>Pendidikan</h2>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Universitas Jenderal Soedirman</span>
+        <span class="item-period">2024 - sekarang</span>
+      </div>
+      <div class="item-sub">Teknik Komputer</div>
+      <p>IPK 3,73</p>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">SMAN 1 Ciwaringin</span>
+        <span class="item-period">2021 - 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Pengalaman</h2>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Soedirman Robotic Team</span>
+      </div>
+      <div class="item-sub">Internship Divisi Programmer</div>
+      <ul>
+        <li>Mengembangkan dan menguji program robotika tim</li>
+        <li>Pemeliharaan kode perangkat robot</li>
+        <li>Koordinasi persiapan kegiatan dan kompetisi</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">MuseVibe</span>
+      </div>
+      <div class="item-sub">Proyek Hackathon</div>
+      <ul>
+        <li>AI app builder dengan Next.js dan Supabase</li>
+        <li>Diajukan ke Meta Global AI Developer Hackathon 2026, Indie Developer Track</li>
+        <li>Menyiapkan video demo dan dokumen pengajuan</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Keahlian Teknis</h2>
+    <div class="chips">
+      <span class="chip">Go</span><span class="chip">Fiber</span><span class="chip">GORM</span>
+      <span class="chip">MySQL</span><span class="chip">HTML</span><span class="chip">CSS</span>
+      <span class="chip">JavaScript</span><span class="chip">TypeScript</span>
+      <span class="chip">Next.js</span><span class="chip">Tailwind CSS</span>
+      <span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">Python</span>
+      <span class="chip">C</span><span class="chip">C++</span><span class="chip">Supabase</span>
+      <span class="chip">Git &amp; GitHub</span><span class="chip">Arduino &amp; ESP32</span>
+      <span class="chip">IoT</span><span class="chip">Linux</span>
+      <span class="chip">Network Security</span><span class="chip">DBMS</span>
+      <span class="chip">Cloudflare</span>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Keahlian Personal</h2>
+      <div class="chips">
+        <span class="chip">Problem Solving</span><span class="chip">Komunikasi</span>
+        <span class="chip">Kerja Sama Tim</span><span class="chip">Manajemen Waktu</span>
+        <span class="chip">Tanggung Jawab</span><span class="chip">Disiplin</span>
+        <span class="chip">Adaptasi</span><span class="chip">Kemauan Belajar</span>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Bahasa</h2>
+      <ul>
+        <li>Indonesia: aktif</li>
+        <li>Inggris: dasar/menengah</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Sertifikasi</h2>
+    <ul>
+      <li>AWS Academy Cloud Architecting</li>
+      <li>AWS Skill Builder: Cloud Essentials</li>
+      <li>AWS Skill Builder: Compute</li>
+      <li>AWS Skill Builder: Networking Core</li>
+      <li>AWS Skill Builder: Serverless</li>
+      <li>IBM SkillsBuild: Build an AI Agent</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Kontak dan Sosial</h2>
+    <div class="socials">
+      <a class="btn" href="https://github.com/avriyyy" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/apriyudha" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.instagram.com/apriyudha_" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" href="mailto:apriyudha307@gmail.com">Email</a>
+    </div>
+  </section>
+
+  <footer>Apriyudha &middot; apriyudha.cv</footer>
+</div>
+
+<script>
+  var btn = document.getElementById('themeToggle');
+  function syncLabel(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? 'Mode terang' : 'Mode gelap';
+  }
+  btn.addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+    syncLabel();
+  });
+  syncLabel();
+</script>
+</body>
+</html>

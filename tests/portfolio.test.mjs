@@ -93,6 +93,14 @@ test('Interaksi desktop, tema, menu, sertifikat dan kontak', async () => {
   ]) {
     await page.getByRole('button', { name: label, exact: true }).click()
     assert.equal(await locator('.certificates li').count(), count)
+    const badges = await locator('.certificates a').evaluateAll((links) =>
+      links.map((link) => ({ href: link.href, target: link.target })),
+    )
+    assert.equal(new Set(badges.map((badge) => badge.href)).size, count)
+    for (const badge of badges) {
+      assert.match(badge.href, /^https:\/\/www\.credly\.com\/badges\/[a-f0-9-]{36}$/)
+      assert.equal(badge.target, '_blank')
+    }
   }
   await locator('nav a[href="#kontak"]').click()
   await page.waitForSelector('[href="#kontak"][aria-current]')

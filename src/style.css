@@ -747,6 +747,7 @@ h2 .scribble {
   padding: 0;
 }
 .certificates li {
+  position: relative;
   border-block-end: 1.5px dashed var(--rule);
   display: flex;
   align-items: center;
@@ -767,7 +768,33 @@ h2 .scribble {
   flex: none;
   transition: transform 0.28s;
 }
-.certificates li:hover svg {
+.badge-link {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  transition: color .2s;
+}
+.badge-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.badge-link::after {
+  content: "↗";
+  font: 800 1.4rem/1 Nunito, sans-serif;
+  color: var(--accent);
+  transition: transform .25s;
+}
+.badge-link:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.badge-link:is(:hover, :focus-visible)::after {
+  transform: translate(2px, -2px);
+}
+.certificates li:has(.badge-link:is(:hover, :focus-visible)) svg {
   transform: rotate(-12deg);
 }
 .contact {
@@ -1308,6 +1335,9 @@ footer svg {
   }
   .certificates li span {
     display: none;
+  }
+  .badge-link::after {
+    margin-left: auto;
   }
   .certificates svg:not(.scribble) {
     width: 33px;

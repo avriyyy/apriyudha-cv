@@ -291,13 +291,13 @@ function Skills() {
   )
 }
 
-const certificates = [
-  ['AWS', 'AWS Academy Cloud Architecting'],
-  ['AWS', 'AWS Cloud Essentials'],
-  ['AWS', 'AWS Compute'],
-  ['AWS', 'AWS Networking Core'],
-  ['AWS', 'AWS Serverless'],
-  ['IBM', 'IBM SkillsBuild AI Agent for Programming'],
+const certificates: [issuer: 'AWS' | 'IBM', name: string, badgeId: string][] = [
+  ['AWS', 'AWS Academy Graduate – Cloud Architecting', 'bffbc08c-f67a-4c89-a02b-6d55e4efbfd4'],
+  ['AWS', 'AWS Knowledge – Cloud Essentials', '592f5e0d-b84b-4cc3-aec1-02482e15d741'],
+  ['AWS', 'AWS Knowledge – Compute', 'fd312546-b381-41e3-9ba5-9ecb3899b9f8'],
+  ['AWS', 'AWS Knowledge – Networking Core', '411b578b-c79f-4949-9ad1-f16bccb5b8ab'],
+  ['AWS', 'AWS Knowledge – Serverless', '7f037d49-4c7c-445e-b344-3b7e1d480c85'],
+  ['IBM', 'IBM SkillsBuild – Build an AI Agent', 'da4778a3-952d-4447-b72d-0be2eb7d3860'],
 ]
 
 function Certificates() {
@@ -320,7 +320,7 @@ function Certificates() {
       <ul aria-live="polite" data-reveal="">
         {certificates
           .filter(([issuer]) => filter === 'Semua' || filter === issuer)
-          .map(([issuer, name]) => (
+          .map(([, name, badgeId]) => (
             <li key={name}>
               <svg
                 viewBox="0 0 50 53"
@@ -338,8 +338,16 @@ function Certificates() {
                 <circle cx="25" cy="21" r="11" />
                 <path d="m19 21 4 4 7-8" />
               </svg>
-              {name}
-              <span>{issuer}</span>
+              <a
+                className="badge-link"
+                href={`https://www.credly.com/badges/${badgeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name}, buka di Credly pada tab baru`}
+              >
+                {name}
+                <span>Credly</span>
+              </a>
             </li>
           ))}
       </ul>

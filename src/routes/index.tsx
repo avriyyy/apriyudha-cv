@@ -124,8 +124,8 @@ function Hero() {
             </span>
           </h1>
           <p>
-            Mahasiswa Teknik Komputer di Unsoed. Saya suka membuat web, belajar cloud, dan mencoba alat AI
-            untuk menulis kode.
+            Saya mahasiswa Teknik Komputer Unsoed. Saya suka membuat aplikasi web dan tertarik pada AI,
+            robotika, serta IoT.
           </p>
           <div className="hero-actions">
             <a className="action" href="#tentang">
@@ -194,8 +194,8 @@ function About() {
           Soedirman.
         </p>
         <p>
-          Saya senang mengulik cara kerja aplikasi web. Saya juga belajar menjalankan aplikasi di cloud dan
-          memakai AI saat menulis kode.
+          Saya belajar menjalankan aplikasi di cloud dan mencoba berbagai alat AI untuk menulis kode.
+          Saya terbiasa bekerja dalam tim dan menyesuaikan diri dengan tugas baru.
         </p>
         <dl className="language">
           <div>
@@ -229,10 +229,12 @@ function About() {
 }
 
 const groups = [
-  ['Antarmuka', ['JavaScript', 'TypeScript', 'React', 'SvelteKit']],
-  ['Server dan API', ['PHP', 'Laravel', 'Go', 'REST API']],
+  ['Antarmuka', ['JavaScript', 'TypeScript', 'React', 'Next.js', 'SvelteKit']],
+  ['Server dan API', ['PHP', 'Laravel', 'Go', 'Fiber', 'REST API']],
   ['Basis data', ['PostgreSQL', 'MySQL']],
   ['Lingkungan kerja', ['Docker', 'Linux', 'Git']],
+  ['Jaringan', ['DNS di Cloudflare', 'Dasar keamanan jaringan']],
+  ['Dasar IoT', ['Arduino', 'ESP32']],
 ] as const
 
 function Skills() {

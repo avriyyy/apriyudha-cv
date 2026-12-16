@@ -59,6 +59,9 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
     assert.match(metrics.body, /SMAN 1 Ciwaringin, Cirebon/)
     assert.match(metrics.body, /2021–2024/)
     assert.match(metrics.body, /IPK 3,73/)
+    assert.match(metrics.body, /DevOps, dan infrastruktur cloud/)
+    assert.match(metrics.body, /DevOps dan infrastruktur/)
+    assert.match(metrics.body, /Arduino · ESP32/)
     await page.close()
   })
 }

@@ -4,7 +4,7 @@ import headingFont from '@fontsource-variable/fredoka/files/fredoka-latin-wght-n
 
 const title = 'Apriyudha | Teknik Komputer Unsoed'
 const description =
-  'Halo, saya Apriyudha. Saya mahasiswa Teknik Komputer Unsoed. Saya suka membuat aplikasi web dan tertarik pada AI, robotika, serta IoT.'
+  'Halo, saya Apriyudha. Saya mahasiswa Teknik Komputer Unsoed yang berfokus pada pengembangan web, DevOps, dan infrastruktur cloud.'
 const initialTheme = `try {
   const theme = localStorage.getItem('tema')
   if (theme === 'gelap' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))

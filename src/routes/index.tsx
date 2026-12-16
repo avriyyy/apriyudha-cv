@@ -124,8 +124,8 @@ function Hero() {
             </span>
           </h1>
           <p>
-            Saya mahasiswa Teknik Komputer Unsoed. Saya suka membuat aplikasi web dan tertarik pada AI,
-            robotika, serta IoT.
+            Saya mahasiswa Teknik Komputer Unsoed. Fokus saya di pengembangan web, DevOps, dan
+            infrastruktur cloud. Saya juga tertarik pada AI, robotika, dan IoT.
           </p>
           <div className="hero-actions">
             <a className="action" href="#tentang">
@@ -232,8 +232,8 @@ const groups = [
   ['Antarmuka', ['JavaScript', 'TypeScript', 'React', 'Next.js', 'SvelteKit']],
   ['Server dan API', ['PHP', 'Laravel', 'Go', 'Fiber', 'REST API']],
   ['Basis data', ['PostgreSQL', 'MySQL']],
-  ['Lingkungan kerja', ['Docker', 'Linux', 'Git']],
-  ['Jaringan', ['DNS di Cloudflare', 'Dasar keamanan jaringan']],
+  ['DevOps dan infrastruktur', ['Docker', 'Linux', 'Git', 'DNS di Cloudflare']],
+  ['Cloud dan jaringan', ['Dasar AWS', 'Dasar keamanan jaringan']],
   ['Dasar IoT', ['Arduino', 'ESP32']],
 ] as const
 

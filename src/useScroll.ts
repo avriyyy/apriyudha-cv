@@ -1,5 +1,19 @@
 import { useEffect, useState } from 'react'
 
+function overlapsText(walker: HTMLElement) {
+  const cat = walker.getBoundingClientRect()
+  const range = document.createRange()
+  for (const node of document.querySelectorAll('main :is(p, h2, h3, h4, dt, dd, a, button, span)')) {
+    range.selectNodeContents(node)
+    for (const line of range.getClientRects()) {
+      if (line.top < cat.bottom && line.bottom > cat.top && line.left < cat.right && line.right > cat.left) {
+        return true
+      }
+    }
+  }
+  return false
+}
+
 export function useScroll() {
   const [active, setActive] = useState('beranda')
   useEffect(() => {
@@ -24,10 +38,12 @@ export function useScroll() {
       reveal.observe(el)
     })
 
-    let frame = 0,
-      lastY = window.scrollY
+    let frame = 0
+    let pauseTimer = 0
+    let lastY = window.scrollY
     function draw() {
       frame = 0
+      clearTimeout(pauseTimer)
       const y = Math.max(0, window.scrollY)
       const maximum = Math.max(1, document.documentElement.scrollHeight - innerHeight)
       const current = sections.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.35).pop()
@@ -37,6 +53,12 @@ export function useScroll() {
         const start = heroHeight * 0.42
         const travel = Math.max(0, Math.min(1, (y - start) / (maximum - start)))
         walker.classList.toggle('entered', y > start)
+        // Check the resting position once, outside the scrolling animation.
+        if (y > start) {
+          pauseTimer = window.setTimeout(() => {
+            if (overlapsText(walker)) walker.classList.remove('entered')
+          }, 700)
+        }
         if (Math.abs(y - lastY) > 0.1) walker.classList.toggle('back', y < lastY)
         const distance = travel * (innerWidth - walker.offsetWidth - 16)
         walker.style.transform = 'translate3d(' + (distance + 8) + 'px,0,0)'
@@ -65,6 +87,7 @@ export function useScroll() {
       removeEventListener('resize', queue)
       reduced.removeEventListener('change', queue)
       cancelAnimationFrame(frame)
+      clearTimeout(pauseTimer)
       reveal.disconnect()
     }
   }, [])

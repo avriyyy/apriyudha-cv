@@ -710,7 +710,7 @@ h2 .scribble {
 .groups dd {
   font-size: 1.14rem;
   color: var(--copy);
-  word-spacing: 0.14em;
+  text-wrap: balance;
 }
 .cert-top {
   display: flex;
@@ -897,23 +897,6 @@ footer svg {
   z-index: 6;
   opacity: 0;
   transition: opacity 0.25s;
-}
-.walker::before {
-  content: '';
-  position: absolute;
-  inset: -6px -101vw -4px;
-  z-index: -1;
-  background: var(--paper);
-  border-top: 1px dashed var(--rule);
-}
-.walker::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  bottom: 3px;
-  right: 50%;
-  width: 100vw;
-  border-bottom: 3px dotted var(--hill-ink);
 }
 @media (prefers-reduced-motion: no-preference) {
   html {

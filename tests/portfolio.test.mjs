@@ -50,6 +50,8 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
       desk: document.querySelector('.scene').getBoundingClientRect().left,
       intro: document.querySelector('.hello').getBoundingClientRect().bottom,
       cat: document.querySelector('.scene').getBoundingClientRect().top,
+      bio: document.querySelector('.hello p').innerText,
+      skills: document.querySelector('.groups').innerText,
       body: document.body.innerText,
     }))
     assert.equal(metrics.width, width)
@@ -59,9 +61,13 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
     assert.match(metrics.body, /SMAN 1 Ciwaringin, Cirebon/)
     assert.match(metrics.body, /2021–2024/)
     assert.match(metrics.body, /IPK 3,73/)
-    assert.match(metrics.body, /DevOps, dan infrastruktur cloud/)
-    assert.match(metrics.body, /DevOps dan infrastruktur/)
-    assert.match(metrics.body, /Arduino · ESP32/)
+    assert.doesNotMatch(metrics.body, /robotika/i)
+    assert.match(metrics.bio, /infrastruktur cloud dan DevOps/)
+    assert.doesNotMatch(metrics.skills, /AWS|DNS di Cloudflare|Antarmuka|Server dan API/i)
+    assert.match(metrics.skills, /Linux · Docker · Git · Cloudflare/)
+    assert.match(metrics.skills, /Dasar komputasi awan/)
+    assert.match(metrics.skills, /Pengembangan web\s+React · Next\.js · SvelteKit\s+Laravel · Fiber · REST API/)
+    assert.match(metrics.skills, /Arduino · ESP32 · MQTT/)
     await page.close()
   })
 }
@@ -80,6 +86,12 @@ test('Interaksi desktop, tema, menu, sertifikat dan kontak', async () => {
   await locator('.theme').click()
   await locator('.action').click()
   await page.waitForSelector('.walker.entered')
+  const walkerStyle = await locator('.walker').evaluate((el) => ({
+    background: getComputedStyle(el).backgroundColor,
+    before: getComputedStyle(el, '::before').content,
+    after: getComputedStyle(el, '::after').content,
+  }))
+  assert.deepEqual(walkerStyle, { background: 'rgba(0, 0, 0, 0)', before: 'none', after: 'none' })
   await page.waitForSelector('[href="#tentang"][aria-current]')
   const x1 = (await locator('.walker').boundingBox()).x
   await locator('nav a[href="#sertifikasi"]').click()
@@ -121,6 +133,20 @@ test('Interaksi desktop, tema, menu, sertifikat dan kontak', async () => {
   await page.waitForSelector('[href="#tentang"][aria-current]')
   await locator('.brand').click()
   await page.waitForFunction(() => window.scrollY === 0)
+  await page.close()
+})
+
+test('Kucing di HP menyingkir saat menutupi teks dan kembali saat digulir', async () => {
+  const page = await open(390, 844, { hasTouch: true })
+  const walker = page.locator('.walker.entered')
+  await page.locator('.groups dt').last().evaluate((heading) => {
+    const top = heading.getBoundingClientRect().top - innerHeight + 20
+    window.scrollBy({ top, behavior: 'instant' })
+  })
+  await walker.waitFor()
+  await walker.waitFor({ state: 'detached' })
+  await page.evaluate(() => window.scrollBy({ top: -100, behavior: 'instant' }))
+  await page.locator('.walker.entered.back').waitFor()
   await page.close()
 })
 

@@ -124,8 +124,8 @@ function Hero() {
             </span>
           </h1>
           <p>
-            Saya mahasiswa Teknik Komputer Unsoed. Fokus saya di pengembangan web, DevOps, dan
-            infrastruktur cloud. Saya juga tertarik pada AI, robotika, dan IoT.
+            Saya mahasiswa Teknik Komputer Unsoed dengan fokus pada infrastruktur cloud dan DevOps.
+            Saya juga tertarik pada pengembangan web, AI, dan IoT.
           </p>
           <div className="hero-actions">
             <a className="action" href="#tentang">
@@ -229,12 +229,11 @@ function About() {
 }
 
 const groups = [
-  ['Antarmuka', ['JavaScript', 'TypeScript', 'React', 'Next.js', 'SvelteKit']],
-  ['Server dan API', ['PHP', 'Laravel', 'Go', 'Fiber', 'REST API']],
-  ['Basis data', ['PostgreSQL', 'MySQL']],
-  ['DevOps dan infrastruktur', ['Docker', 'Linux', 'Git', 'DNS di Cloudflare']],
-  ['Cloud dan jaringan', ['Dasar AWS', 'Dasar keamanan jaringan']],
-  ['Dasar IoT', ['Arduino', 'ESP32']],
+  ['Infrastruktur dan DevOps', 'Linux · Docker · Git · Cloudflare', 'Dasar komputasi awan dan keamanan jaringan'],
+  ['Pengembangan web', 'React · Next.js · SvelteKit', 'Laravel · Fiber · REST API'],
+  ['Bahasa pemrograman', 'JavaScript · TypeScript · Go · PHP'],
+  ['Basis data', 'PostgreSQL · MySQL'],
+  ['Internet of Things (IoT)', 'Arduino · ESP32 · MQTT'],
 ] as const
 
 function Skills() {
@@ -279,10 +278,12 @@ function Skills() {
           </svg>
         </div>
         <dl data-reveal="" className="groups">
-          {groups.map(([name, tools]) => (
+          {groups.map(([name, ...lines]) => (
             <div key={name}>
               <dt>{name}</dt>
-              <dd>{tools.join(' · ')}</dd>
+              {lines.map((line) => (
+                <dd key={line}>{line}</dd>
+              ))}
             </div>
           ))}
         </dl>
@@ -377,7 +378,7 @@ function Contact() {
             Kontak
             <Scribble />
           </h2>
-          <p>Mau ngobrol soal web, cloud, atau AI? Kirim email ke saya.</p>
+          <p>Mau ngobrol soal infrastruktur, DevOps, atau web? Kirim email ke saya.</p>
           <div className="mail">
             <a href={'mailto:' + email}>{email}</a>
             <button type="button" onClick={copy} aria-label="Salin email">

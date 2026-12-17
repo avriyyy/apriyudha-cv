@@ -200,7 +200,6 @@ export function Walker() {
         strokeLinejoin="round"
         fill="#fffdf4"
       >
-        <ellipse cx="78" cy="117" rx="60" ry="4.6" stroke="none" fill="var(--ink)" opacity=".18" />
         <g className="walk-body">
           <path d="M50 91Q15 100 12 70Q10 55 22 59Q28 60 26 74Q30 87 52 76Z" />
           <g fill="#ece6d4">

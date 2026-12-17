@@ -229,7 +229,7 @@ function About() {
 }
 
 const groups = [
-  ['Infrastruktur dan DevOps', 'Linux · Docker · Git · Cloudflare', 'Dasar komputasi awan dan keamanan jaringan'],
+  ['Infrastruktur dan DevOps', 'Linux · Docker · Git · Cloudflare', 'Dasar cloud compute & cyber security'],
   ['Pengembangan web', 'React · Next.js · SvelteKit', 'Laravel · Fiber · REST API'],
   ['Bahasa pemrograman', 'JavaScript · TypeScript · Go · PHP'],
   ['Basis data', 'PostgreSQL · MySQL'],

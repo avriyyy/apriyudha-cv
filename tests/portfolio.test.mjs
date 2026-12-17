@@ -65,7 +65,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
     assert.match(metrics.bio, /infrastruktur cloud dan DevOps/)
     assert.doesNotMatch(metrics.skills, /AWS|DNS di Cloudflare|Antarmuka|Server dan API/i)
     assert.match(metrics.skills, /Linux · Docker · Git · Cloudflare/)
-    assert.match(metrics.skills, /Dasar komputasi awan/)
+    assert.match(metrics.skills, /Dasar cloud compute & cyber security/)
     assert.match(metrics.skills, /Pengembangan web\s+React · Next\.js · SvelteKit\s+Laravel · Fiber · REST API/)
     assert.match(metrics.skills, /Arduino · ESP32 · MQTT/)
     await page.close()

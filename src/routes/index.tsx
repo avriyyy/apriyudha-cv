@@ -52,7 +52,6 @@ function Header() {
     <header ref={header}>
       <div className="wrap bar">
         <a href="#beranda" className="brand" onClick={() => setOpen(false)}>
-          <img src="/kucing.svg" alt="" width="51" height="50" />
           Apriyudha
         </a>
         <nav aria-label="Utama" id="menu" className={open ? 'open' : ''}>

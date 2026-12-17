@@ -175,15 +175,9 @@ nav,
   gap: 20px;
 }
 .brand {
-  gap: 9px;
+  min-height: 44px;
   font: 600 1.7rem var(--display);
   letter-spacing: -0.025em;
-}
-.brand img {
-  transition: transform 0.32s ease;
-}
-.brand:hover img {
-  transform: rotate(-12deg) scale(1.08);
 }
 nav {
   gap: clamp(22px, 3vw, 48px);
@@ -997,11 +991,6 @@ footer svg {
   }
   .brand {
     font-size: 1.42rem;
-    gap: 6px;
-  }
-  .brand img {
-    width: 43px;
-    height: auto;
   }
   nav {
     gap: 18px;
@@ -1107,9 +1096,6 @@ footer svg {
   }
   .brand {
     font-size: 1.4rem;
-  }
-  .brand img {
-    width: 41px;
   }
   nav {
     display: none;
